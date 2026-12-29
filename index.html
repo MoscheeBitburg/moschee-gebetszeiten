@@ -1,114 +1,378 @@
+
 <!DOCTYPE html>
-<html lang="de">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gebetszeiten 2027</title>
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>مواقيت الصلاة - مسجد بيتبورغ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-        text-align: center;
-        font-family: Arial, sans-serif;
-        background-color: #eaf2f8;
-        margin: 0;
-        padding: 0;
-        color: #000;
+      margin: 0;
+      font-family: Arial, Tahoma, sans-serif;
+      background: #f3f6f3;
+      color: #263b32;
+      text-align: center;
     }
 
     header {
-        background-color: #006699;
-        padding: 20px 0;
-        color: white;
-        font-size: 28px;
-        font-weight: bold;
-        border-bottom-left-radius: 30px;
-        border-bottom-right-radius: 30px;
+      background: linear-gradient(135deg, #123f32, #23634c);
+      color: white;
+      padding: 38px 15px 32px;
+      border-bottom: 5px solid #d5b66b;
     }
 
-    iframe {
-        width: 90%;
-        max-width: 600px;
-        height: 400px;
-        border: 3px solid #006699;
-        border-radius: 20px;
-        margin: 20px auto;
-        display: block;
+    header h1 {
+      font-size: 30px;
+      margin: 0 0 12px;
     }
 
-    .button {
-        display: block;
-        width: 80%;
-        max-width: 400px;
-        margin: 15px auto;
-        padding: 20px;
-        font-size: 22px;
-        color: white;
-        background-color: #0099cc;
-        border-radius: 25px;
-        text-decoration: none;
-        font-weight: bold;
-        box-shadow: 2px 4px 6px rgba(0,0,0,0.2);
+    header p {
+      font-size: 17px;
+      margin: 0;
+      color: #e8eee9;
     }
 
-    .info {
-        margin: 20px auto;
-        background: #ffffff;
-        width: 90%;
-        max-width: 600px;
-        padding: 15px;
-        border-radius: 20px;
-        font-size: 18px;
-        line-height: 1.6;
-        text-align: left;
+    .language {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 18px 10px;
     }
 
-    .language-title {
-        font-weight: bold;
-        margin-bottom: 5px;
+    .language button {
+      background: white;
+      color: #174b3a;
+      border: 1px solid #cbd8d0;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
-    .language-text {
-        margin-bottom: 15px;
+    .language button.active {
+      background: #174b3a;
+      color: white;
+      border-color: #174b3a;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 10px auto 35px;
+      padding: 0 15px;
+    }
+
+    .intro {
+      font-size: 18px;
+      line-height: 1.8;
+      margin: 8px 0 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 25px 20px;
+      margin: 20px 0;
+      box-shadow: 0 4px 16px rgba(20, 60, 40, 0.08);
+      border: 1px solid #e4ebe5;
+    }
+
+    .card h2 {
+      color: #174b3a;
+      font-size: 23px;
+      margin: 0 0 10px;
+    }
+
+    .card p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #58675e;
+      margin: 0 0 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action {
+      display: inline-block;
+      min-width: 180px;
+      padding: 15px 20px;
+      border-radius: 11px;
+      font-size: 17px;
+      font-weight: bold;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .show-button {
+      background: #174b3a;
+      color: white;
+    }
+
+    .download-button {
+      background: #e8f0e9;
+      color: #174b3a;
+      border: 1px solid #cbd8ce;
+    }
+
+    .action:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    .pdf-viewer {
+      display: none;
+      margin-top: 22px;
+    }
+
+    .pdf-viewer iframe {
+      width: 100%;
+      height: 600px;
+      border: 1px solid #d5ded7;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .close-button {
+      margin-top: 12px;
+      padding: 11px 20px;
+      background: #f0eeee;
+      color: #444;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #123f32;
+      color: white;
+      padding: 22px 12px;
+      font-size: 15px;
+      line-height: 1.8;
     }
 
     @media (max-width: 600px) {
-        iframe { height: 300px; }
-        .button { font-size: 20px; padding: 15px; }
-        .info { font-size: 16px; }
-        header { font-size: 24px; }
+      header {
+        padding: 30px 12px;
+      }
+
+      header h1 {
+        font-size: 25px;
+      }
+
+      .card {
+        padding: 22px 14px;
+      }
+
+      .action {
+        width: 100%;
+      }
+
+      .pdf-viewer iframe {
+        height: 450px;
+      }
     }
-</style>
+  </style>
 </head>
+
 <body>
 
-<header>
-    Gebetszeiten 2027
-</header>
+  <header>
+    <h1 id="title">مسجد بيتبورغ</h1>
+    <p id="subtitle">مواقيت الصلاة لعام 2027</p>
+  </header>
 
-<iframe src="Gebetszeiten_2027_Bitburg.pdf"></iframe>
+  <div class="language">
+    <button class="active" onclick="changeLanguage('ar', this)">العربية</button>
+    <button onclick="changeLanguage('de', this)">Deutsch</button>
+    <button onclick="changeLanguage('en', this)">English</button>
+  </div>
 
-<a class="button" href="Gebetszeiten_2027_Bitburg.pdf" download>⬇️ PDF Download</a>
+  <main>
 
-<div class="info">
+    <p class="intro" id="intro">
+      مرحباً بكم. يمكنكم الاطلاع على مواقيت الصلاة وتحميل ملف PDF بسهولة.
+    </p>
 
-<!-- Arabisch -->
-<p dir="rtl" class="language-text">
-<span class="language-title">العربية</span><br>
-اضغط على "PDF Download"، سيتم حفظ الملف في مجلد التنزيلات 
-</p>
+    <section class="card">
+      <h2 id="yearTitle">🕌 مواقيت الصلاة 2027</h2>
 
-<!-- Deutsch -->
-<p class="language-text">
-<span class="language-title">Deutsch</span><br>
-Klicken Sie auf „PDF Download“, Die Datei wird im Ordner „Downloads“ gespeichert.
-</p>
+      <p id="yearDescription">
+        مواقيت الصلاة اليومية طوال العام.
+      </p>
 
-<!-- English -->
-<p class="language-text">
-<span class="language-title">English</span><br>
-Click “PDF Download”, The file will be saved in your “Downloads” folder.
-</p>
+      <div class="buttons">
+        <button class="action show-button"
+                id="yearShow"
+                onclick="showPDF('year')">
+          عرض مواقيت الصلاة
+        </button>
 
-</div>
+        <a class="action download-button"
+           id="yearDownload"
+           href="Gebetszeiten_2027_Bitburg.pdf"
+           download>
+          تحميل PDF
+        </a>
+      </div>
+
+      <div class="pdf-viewer" id="yearViewer">
+        <iframe src="Gebetszeiten_2027_Bitburg.pdf"
+                title="Gebetszeiten 2027"></iframe>
+
+        <button class="close-button"
+                onclick="closePDF('year')"
+                id="yearClose">
+          إغلاق
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="ramadanTitle">🌙 مواقيت شهر رمضان 2027</h2>
+
+      <p id="ramadanDescription">
+        مواقيت الإمساك والإفطار والصلوات خلال شهر رمضان.
+      </p>
+
+      <div class="buttons">
+        <button class="action show-button"
+                id="ramadanShow"
+                onclick="showPDF('ramadan')">
+          عرض مواقيت رمضان
+        </button>
+
+        <a class="action download-button"
+           id="ramadanDownload"
+           href="Ramadan_2027_Bitburg.pdf"
+           download>
+          تحميل PDF
+        </a>
+      </div>
+
+      <div class="pdf-viewer" id="ramadanViewer">
+        <iframe src="Ramadan_2027_Bitburg.pdf"
+                title="Ramadan 2027"></iframe>
+
+        <button class="close-button"
+                onclick="closePDF('ramadan')"
+                id="ramadanClose">
+          إغلاق
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p id="footerText">نسأل الله أن يتقبل منا ومنكم صالح الأعمال.</p>
+    <strong>مسجد بيتبورغ</strong>
+  </footer>
+
+  <script>
+    const translations = {
+      ar: {
+        title: "مسجد بيتبورغ",
+        subtitle: "مواقيت الصلاة لعام 2027",
+        intro: "مرحباً بكم. يمكنكم الاطلاع على مواقيت الصلاة وتحميل ملف PDF بسهولة.",
+        yearTitle: "🕌 مواقيت الصلاة 2027",
+        yearDescription: "مواقيت الصلاة اليومية طوال العام.",
+        yearShow: "عرض مواقيت الصلاة",
+        yearDownload: "تحميل PDF",
+        yearClose: "إغلاق",
+        ramadanTitle: "🌙 مواقيت شهر رمضان 2027",
+        ramadanDescription: "مواقيت الإمساك والإفطار والصلوات خلال شهر رمضان.",
+        ramadanShow: "عرض مواقيت رمضان",
+        ramadanDownload: "تحميل PDF",
+        ramadanClose: "إغلاق",
+        footerText: "نسأل الله أن يتقبل منا ومنكم صالح الأعمال."
+      },
+
+      de: {
+        title: "Moschee Bitburg",
+        subtitle: "Gebetszeiten für das Jahr 2027",
+        intro: "Herzlich willkommen. Hier können Sie die Gebetszeiten ansehen und die PDF-Dateien herunterladen.",
+        yearTitle: "🕌 Gebetszeiten 2027",
+        yearDescription: "Die täglichen Gebetszeiten für das ganze Jahr.",
+        yearShow: "Gebetszeiten anzeigen",
+        yearDownload: "PDF herunterladen",
+        yearClose: "Schließen",
+        ramadanTitle: "🌙 Gebetszeiten Ramadan 2027",
+        ramadanDescription: "Imsak-, Fastenbrechen- und Gebetszeiten im Ramadan.",
+        ramadanShow: "Ramadan anzeigen",
+        ramadanDownload: "PDF herunterladen",
+        ramadanClose: "Schließen",
+        footerText: "Möge Allah unsere guten Taten annehmen."
+      },
+
+      en: {
+        title: "Bitburg Mosque",
+        subtitle: "Prayer times for 2027",
+        intro: "Welcome. Here you can view the prayer times and download the PDF files.",
+        yearTitle: "🕌 Prayer times 2027",
+        yearDescription: "Daily prayer times throughout the year.",
+        yearShow: "Show prayer times",
+        yearDownload: "Download PDF",
+        yearClose: "Close",
+        ramadanTitle: "🌙 Ramadan prayer times 2027",
+        ramadanDescription: "Imsak, fasting and prayer times during Ramadan.",
+        ramadanShow: "Show Ramadan times",
+        ramadanDownload: "Download PDF",
+        ramadanClose: "Close",
+        footerText: "May Allah accept our good deeds."
+      }
+    };
+
+    function changeLanguage(language, button) {
+      const t = translations[language];
+
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+      Object.keys(t).forEach(key => {
+        const element = document.getElementById(key);
+        if (element) {
+          element.textContent = t[key];
+        }
+      });
+
+      document.querySelectorAll(".language button").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+    }
+
+    function showPDF(type) {
+      const other = type === "year" ? "ramadan" : "year";
+
+      document.getElementById(type + "Viewer").style.display = "block";
+      document.getElementById(other + "Viewer").style.display = "none";
+
+      document.getElementById(type + "Viewer").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    function closePDF(type) {
+      document.getElementById(type + "Viewer").style.display = "none";
+    }
+  </script>
 
 </body>
 </html>
